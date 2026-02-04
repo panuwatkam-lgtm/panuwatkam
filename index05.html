@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELO PRO | อุปกรณ์จักรยานระดับมืออาชีพ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #afff00; /* เขียวสะท้อนแสง */
+            --dark-bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-light: #ffffff;
+            --text-gray: #b0b0b0;
+            --accent-red: #ff3e3e;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-tools {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-tools i {
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-tools i:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=2070') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            line-height: 0.9;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content span {
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(175, 255, 0, 0.3);
+        }
+
+        /* --- Categories --- */
+        .section-padding {
+            padding: 6rem 8%;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cat-item {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 15px;
+            transition: var(--transition);
+            border: 1px solid #333;
+        }
+
+        .cat-item i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .cat-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        /* --- Featured Products --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            font-style: italic;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent-red);
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            background: #252525;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            max-width: 90%;
+            transition: var(--transition);
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            color: var(--primary);
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 900;
+        }
+
+        .add-btn {
+            background: #333;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: black;
+        }
+
+        /* --- Promo Banner --- */
+        .promo-banner {
+            background: var(--primary);
+            color: #000;
+            padding: 4rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .promo-text h2 {
+            font-size: 3rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #050505;
+            padding: 5rem 8% 2rem;
+            border-top: 1px solid #222;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col a { color: var(--text-gray); text-decoration: none; transition: var(--transition); }
+        .footer-col a:hover { color: var(--primary); padding-left: 5px; }
+
+        .newsletter input {
+            padding: 0.8rem 1rem;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+            width: 100%;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .promo-banner { flex-direction: column; text-align: center; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">VELO.PRO</a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="nav-tools">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <div style="position: relative;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span style="position: absolute; top: -10px; right: -10px; background: var(--primary); color: #000; font-size: 0.6rem; padding: 2px 6px; border-radius: 50%; font-weight: bold;">2</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>RIDE FASTER<br><span>RIDE BETTER</span></h1>
+            <p style="font-size: 1.2rem; margin-bottom: 2.5rem; color: var(--text-gray);">
+                สัมผัสประสบการณ์การปั่นที่เหนือกว่าด้วยอุปกรณ์คาร์บอนเกรดพรีเมียม <br>ที่นักปั่นระดับโลกเลือกใช้
+            </p>
+            <a href="#shop" class="btn btn-primary">เลือกซื้อตอนนี้</a>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="category-grid">
+            <div class="cat-item">
+                <i class="fa-solid fa-helmet-safety"></i>
+                <h3>Helmets</h3>
+            </div>
+            <div class="cat-item">
+                <i class="fa-solid fa-shirt"></i>
+                <h3>Clothing</h3>
+            </div>
+            <div class="cat-item">
+                <i class="fa-solid fa-gear"></i>
+                <h3>Parts</h3>
+            </div>
+            <div class="cat-item">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Lights</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="shop">
+        <div class="section-header">
+            <div>
+                <p style="color: var(--primary); font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">New Arrivals</p>
+                <h2>สินค้าแนะนำ</h2>
+            </div>
+            <a href="#" style="color: var(--text-gray); text-decoration: none;">ดูทั้งหมด <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <span class="badge">HOT ITEM</span>
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1593011403070-55d51406e6e2?auto=format&fit=crop&q=80&w=300" alt="Helmet">
+                </div>
+                <div class="product-info">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa
